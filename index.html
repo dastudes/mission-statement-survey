@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Harbour — Mission Statement Feedback</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1B2A41;
+    --harbour: #2F6F65;
+    --harbour-dark: #234f48;
+    --sand: #D9C9A3;
+    --bg: #FAF8F4;
+    --card: #FFFFFF;
+    --line: #E4DFD3;
+    --muted: #6b7280;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.55;
+  }
+
+  .wave {
+    height: 10px;
+    width: 100%;
+    background:
+      linear-gradient(var(--harbour), var(--harbour));
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'><path d='M0,5 Q25,0 50,5 T100,5 V10 H0 Z' fill='black'/></svg>") repeat-x;
+    mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'><path d='M0,5 Q25,0 50,5 T100,5 V10 H0 Z' fill='black'/></svg>") repeat-x;
+    -webkit-mask-size: 100px 10px;
+    mask-size: 100px 10px;
+  }
+
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+
+  header.intro {
+    margin-bottom: 44px;
+  }
+
+  .eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--harbour);
+    margin: 0 0 10px;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(30px, 5vw, 42px);
+    line-height: 1.15;
+    margin: 0 0 18px;
+    color: var(--ink);
+  }
+
+  .lede {
+    font-size: 16px;
+    color: #37465c;
+    max-width: 60ch;
+  }
+
+  .lede a { color: var(--harbour-dark); }
+
+  .note {
+    background: #F1ECE0;
+    border-left: 3px solid var(--sand);
+    padding: 14px 18px;
+    font-size: 14.5px;
+    color: #4b4536;
+    border-radius: 4px;
+    margin-top: 24px;
+  }
+
+  .option {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 32px;
+    margin-bottom: 28px;
+  }
+
+  .option-eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 6px;
+  }
+
+  .option h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 20px;
+    margin: 0 0 14px;
+    color: var(--harbour-dark);
+  }
+
+  .option p.statement {
+    font-size: 16.5px;
+    color: var(--ink);
+    background: var(--bg);
+    padding: 18px 20px;
+    border-radius: 8px;
+    border: 1px dashed var(--line);
+    margin: 0 0 22px;
+  }
+
+  .scale-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  .scale {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 6px;
+  }
+
+  .scale input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .scale label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 42px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    background: var(--bg);
+  }
+
+  .scale input:checked + label {
+    background: var(--harbour);
+    border-color: var(--harbour);
+    color: white;
+  }
+
+  .scale label:hover {
+    border-color: var(--harbour);
+  }
+
+  fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .field-block {
+    margin-bottom: 28px;
+  }
+
+  label.field-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+
+  input[type="text"], textarea {
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--card);
+    color: var(--ink);
+  }
+
+  input[type="text"]:focus, textarea:focus, .scale label:focus-within {
+    outline: 2px solid var(--harbour);
+    outline-offset: 1px;
+  }
+
+  textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+
+  button[type="submit"] {
+    background: var(--harbour);
+    color: white;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 15.5px;
+    font-weight: 600;
+    padding: 15px 28px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+
+  button[type="submit"]:hover {
+    background: var(--harbour-dark);
+  }
+
+  button[type="submit"]:disabled {
+    background: #9aa5a3;
+    cursor: not-allowed;
+  }
+
+  .status {
+    margin-top: 18px;
+    font-size: 14.5px;
+  }
+
+  .status.error { color: #a13a2f; }
+  .status.success { color: var(--harbour-dark); }
+
+  .thankyou {
+    text-align: center;
+    padding: 80px 24px;
+  }
+
+  .thankyou h1 { font-size: 30px; }
+
+  .required { color: var(--harbour-dark); }
+
+  @media (max-width: 520px) {
+    .scale { grid-template-columns: repeat(5, 1fr); }
+    .option { padding: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wave"></div>
+
+<div class="wrap">
+
+  <div id="form-view">
+    <header class="intro">
+      <p class="eyebrow">The Harbour · Board Feedback</p>
+      <h1>Help us find the right words</h1>
+      <p class="lede">
+        Before you rate these, please make sure you've read the Mission Statement document
+        sent to you by email. Need another copy? Email
+        <a href="mailto:studes@gmail.com">studes@gmail.com</a>.
+      </p>
+      <p class="lede" style="margin-top:14px;">
+        Rate each option from 1 (meh) to 10 (wow!) based on how inspiring you find it, as an
+        advocate and representative of The Harbour. Do these words make you proud? Would they
+        make you want to spread the word and bring others in to support us?
+      </p>
+      <div class="note">
+        Note: this is just the Mission Statement. Vision and Values Statements are still to come.
+      </div>
+    </header>
+
+    <form id="survey-form">
+
+      <div class="field-block">
+        <label class="field-label" for="name">Your name <span class="required">*</span></label>
+        <input type="text" id="name" name="name" required autocomplete="name">
+      </div>
+
+      <div class="option">
+        <p class="option-eyebrow">Option One — The Original</p>
+        <h2>How inspiring do you find this?</h2>
+        <p class="statement">
+          The Harbour empowers young people to build stable, independent and fulfilling lives
+          by providing safe housing and holistic support. We meet them where they are and build
+          on what they bring.
+        </p>
+        <div class="scale-label"><span>1 · Meh</span><span>10 · Wow!</span></div>
+        <fieldset class="scale" data-question="option1">
+          <input type="radio" id="o1-1" name="option1" value="1" required><label for="o1-1">1</label>
+          <input type="radio" id="o1-2" name="option1" value="2"><label for="o1-2">2</label>
+          <input type="radio" id="o1-3" name="option1" value="3"><label for="o1-3">3</label>
+          <input type="radio" id="o1-4" name="option1" value="4"><label for="o1-4">4</label>
+          <input type="radio" id="o1-5" name="option1" value="5"><label for="o1-5">5</label>
+          <input type="radio" id="o1-6" name="option1" value="6"><label for="o1-6">6</label>
+          <input type="radio" id="o1-7" name="option1" value="7"><label for="o1-7">7</label>
+          <input type="radio" id="o1-8" name="option1" value="8"><label for="o1-8">8</label>
+          <input type="radio" id="o1-9" name="option1" value="9"><label for="o1-9">9</label>
+          <input type="radio" id="o1-10" name="option1" value="10"><label for="o1-10">10</label>
+        </fieldset>
+      </div>
+
+      <div class="option">
+        <p class="option-eyebrow">Option Two — Trauma-Informed Framing</p>
+        <h2>How inspiring do you find this?</h2>
+        <p class="statement">
+          The Harbour empowers young people to build stable, independent and fulfilling lives
+          by providing safe housing and holistic support. Our approach is rooted in
+          trauma-informed care: We meet them where they are and build on what they bring.
+        </p>
+        <div class="scale-label"><span>1 · Meh</span><span>10 · Wow!</span></div>
+        <fieldset class="scale" data-question="option2">
+          <input type="radio" id="o2-1" name="option2" value="1" required><label for="o2-1">1</label>
+          <input type="radio" id="o2-2" name="option2" value="2"><label for="o2-2">2</label>
+          <input type="radio" id="o2-3" name="option2" value="3"><label for="o2-3">3</label>
+          <input type="radio" id="o2-4" name="option2" value="4"><label for="o2-4">4</label>
+          <input type="radio" id="o2-5" name="option2" value="5"><label for="o2-5">5</label>
+          <input type="radio" id="o2-6" name="option2" value="6"><label for="o2-6">6</label>
+          <input type="radio" id="o2-7" name="option2" value="7"><label for="o2-7">7</label>
+          <input type="radio" id="o2-8" name="option2" value="8"><label for="o2-8">8</label>
+          <input type="radio" id="o2-9" name="option2" value="9"><label for="o2-9">9</label>
+          <input type="radio" id="o2-10" name="option2" value="10"><label for="o2-10">10</label>
+        </fieldset>
+      </div>
+
+      <div class="option">
+        <p class="option-eyebrow">Option Three — The Simple One-Sentence</p>
+        <h2>How inspiring do you find this?</h2>
+        <p class="statement">
+          The Harbour empowers young people to build stable, independent and fulfilling lives
+          by providing safe housing and holistic support.
+        </p>
+        <div class="scale-label"><span>1 · Meh</span><span>10 · Wow!</span></div>
+        <fieldset class="scale" data-question="option3">
+          <input type="radio" id="o3-1" name="option3" value="1" required><label for="o3-1">1</label>
+          <input type="radio" id="o3-2" name="option3" value="2"><label for="o3-2">2</label>
+          <input type="radio" id="o3-3" name="option3" value="3"><label for="o3-3">3</label>
+          <input type="radio" id="o3-4" name="option3" value="4"><label for="o3-4">4</label>
+          <input type="radio" id="o3-5" name="option3" value="5"><label for="o3-5">5</label>
+          <input type="radio" id="o3-6" name="option3" value="6"><label for="o3-6">6</label>
+          <input type="radio" id="o3-7" name="option3" value="7"><label for="o3-7">7</label>
+          <input type="radio" id="o3-8" name="option3" value="8"><label for="o3-8">8</label>
+          <input type="radio" id="o3-9" name="option3" value="9"><label for="o3-9">9</label>
+          <input type="radio" id="o3-10" name="option3" value="10"><label for="o3-10">10</label>
+        </fieldset>
+      </div>
+
+      <div class="field-block">
+        <label class="field-label" for="comments">Comments</label>
+        <textarea id="comments" name="comments" placeholder="Anything you'd like to add — word choices you loved, phrases that fell flat, alternate ideas..."></textarea>
+      </div>
+
+      <button type="submit" id="submit-btn">Submit feedback</button>
+      <div id="status" class="status"></div>
+    </form>
+  </div>
+
+  <div id="thankyou-view" class="thankyou" style="display:none;">
+    <p class="eyebrow">The Harbour</p>
+    <h1>Thank you!</h1>
+    <p class="lede" style="margin: 0 auto;">Your feedback has been recorded. We appreciate you taking the time.</p>
+  </div>
+
+</div>
+
+<script>
+  // Replace this with your deployed Google Apps Script Web App URL.
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx4etmy04ZJ5CSK25hyDaqllJeFFx6GG1xdGukX1Bhg1b4tCPZ9yUos30inHAhAcS-e/exec";
+
+  const form = document.getElementById('survey-form');
+  const statusEl = document.getElementById('status');
+  const submitBtn = document.getElementById('submit-btn');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    statusEl.textContent = '';
+    statusEl.className = 'status';
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting...';
+
+    const data = {
+      name: form.name.value.trim(),
+      option1: form.option1.value,
+      option2: form.option2.value,
+      option3: form.option3.value,
+      comments: form.comments.value.trim(),
+      timestamp: new Date().toISOString()
+    };
+
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(data)
+    })
+      .then(function () {
+        document.getElementById('form-view').style.display = 'none';
+        document.getElementById('thankyou-view').style.display = 'block';
+        window.scrollTo(0, 0);
+      })
+      .catch(function (err) {
+        statusEl.textContent = 'Something went wrong submitting your feedback. Please try again or contact Dave.';
+        statusEl.className = 'status error';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit feedback';
+        console.error(err);
+      });
+  });
+</script>
+
+</body>
+</html>
